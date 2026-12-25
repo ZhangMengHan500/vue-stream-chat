@@ -8,6 +8,10 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('问题逐步返回，停止后保留片段并可刷新', async ({ page }) => {
+  const warnings: string[] = []
+  page.on('console', message => {
+    if (message.type() === 'warning') warnings.push(message.text())
+  })
   await page.getByText('旅行规划').click()
   await expect(page.getByText(/周六看湖/)).toBeVisible()
   await button(page, '停止生成').click()
@@ -16,6 +20,7 @@ test('问题逐步返回，停止后保留片段并可刷新', async ({ page }) 
   await page.reload()
   await expect(page.getByText(/周六看湖/)).toBeVisible()
   await expect(button(page, '重试')).toBeVisible()
+  expect(warnings.filter(text => text.includes('关闭事件流失败'))).toEqual([])
 })
 
 test('503 后重试原问题，消息不重复', async ({ page }) => {

@@ -49,7 +49,9 @@ export async function consumeStream(body: ReadableStream<Uint8Array>, append: (t
     if (error instanceof SyntaxError) throw new Error('无法解析模型返回的消息')
     throw error
   } finally {
-    await reader.cancel().catch(error => console.warn('关闭事件流失败', error))
+    await reader.cancel().catch(error => {
+      if (error?.name !== 'AbortError') console.warn('关闭事件流失败', error)
+    })
     reader.releaseLock()
   }
 }
