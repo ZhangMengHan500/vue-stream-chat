@@ -4,7 +4,7 @@ Vue 3 + TypeScript 写的流式聊天页。默认用 Bun 在本机分段返回�
 
 ![桌面端新对话页](docs/desktop.png)
 
-[查看手机端对话截图](docs/mobile.png) · [AI 开发记录](docs/development.md)
+[查看手机端对话截图](docs/mobile.png) · [AI 开发记录](docs/development.md) · [AI 开发对话全文](docs/conversation.md)
 
 ## 运行
 
