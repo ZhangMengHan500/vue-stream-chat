@@ -19,7 +19,7 @@ function readEvent(block: string) {
   if (data === '[DONE]') return null
   if (!data) return ''
   const chunk: Chunk = JSON.parse(data)
-  if (chunk.error || !Array.isArray(chunk.choices)) throw new Error('模型返回了无效数据')
+  if (!chunk || chunk.error || !Array.isArray(chunk.choices)) throw new Error('模型返回了无效数据')
   const text = chunk.choices[0]?.delta?.content
   return typeof text === 'string' ? text : ''
 }
