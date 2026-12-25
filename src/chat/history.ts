@@ -5,7 +5,10 @@ export const STORAGE_KEY = 'qingzhou.sessions.v1'
 
 function sampleTime(index: number, now: Date) {
   const date = new Date(now)
-  if (index < 2) return date.setMinutes(Math.max(0, date.getMinutes() - 5 - index * 16))
+  if (index < 2) {
+    const minutes = date.getHours() * 60 + date.getMinutes()
+    return date.setHours(0, Math.max(0, minutes - 5 - index * 46))
+  }
   date.setDate(date.getDate() - [0, 0, 1, 1, 2, 4, 6][index]!)
   return date.setHours(index % 2 ? 10 : 17, 23 + index)
 }

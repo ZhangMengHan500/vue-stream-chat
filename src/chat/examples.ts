@@ -1,6 +1,6 @@
 export const STARTERS = [
   { title: '写作润色', prompt: '帮我写一封面试后的感谢信' },
-  { title: '编程助手', prompt: '用 JavaScript 实现一个防抖函数' },
+  { title: '编程助手', prompt: '用 JS 写一个防抖函数' },
   { title: '旅行规划', prompt: '安排一次杭州周末两日游' },
   { title: '灵感探索', prompt: '给我几个播客选题灵感' }
 ]

@@ -39,7 +39,8 @@ export function useChat() {
   let pending: AbortController | undefined
 
   function stop() {
-    pending?.abort()
+    if (!pending) return
+    pending.abort()
     pending = undefined
     isBusy.value = false
     const last = active.value?.messages.at(-1)
@@ -89,7 +90,7 @@ export function useChat() {
     const content = text.trim()
     if (!content || content.length > 4000 || isBusy.value) return
     if (!active.value) {
-      const id = crypto.randomUUID()
+      const id = crypto.getRandomValues(new Uint32Array(4)).join('-')
       const title = Array.from(content.replace(/\s+/g, ' ')).slice(0, 32).join('')
       items.value.unshift({ id, title, createdAt: Date.now(), messages: [] })
       currentId.value = id
