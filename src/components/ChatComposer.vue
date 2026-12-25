@@ -57,7 +57,7 @@ defineExpose({ focus: () => input.value?.focus() })
         </button>
       </div>
     </form>
-    <p>内容由 AI 生成，请注意甄别</p>
+    <p>回答可能有误，请核对重要信息</p>
   </footer>
 </template>
 

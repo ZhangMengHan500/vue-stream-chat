@@ -53,7 +53,7 @@ defineExpose({ focus: () => search.value?.focus() })
     <button class="primary new" @click="query = ''; emit('select')"><Plus :size="19" />新建对话</button>
     <label class="search">
       <Search :size="16" />
-      <input ref="search" v-model="query" type="search" placeholder="搜索对话" aria-label="搜索对话" />
+      <input ref="search" v-model="query" type="search" maxlength="100" placeholder="搜索对话" aria-label="搜索对话" />
       <kbd v-if="!query">Ctrl K</kbd>
     </label>
     <nav>
